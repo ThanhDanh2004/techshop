@@ -1,0 +1,9 @@
+RewriteEngine On
+RewriteBase /techshop/
+
+# Nếu là thư mục hoặc file có thật thì bỏ qua
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Còn lại thì đẩy hết về index.php
+RewriteRule ^(.*)$ index.php [L,QSA]

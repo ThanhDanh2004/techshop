@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .content {
+            padding: 30px 20px;
+            color: #333;
+        }
+        .greeting {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .message {
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #555;
+        }
+        .verification-box {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+        .verification-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        .verification-code {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 3px;
+            text-align: center;
+            word-break: break-all;
+        }
+        .order-info {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .info-row:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .info-label {
+            color: #999;
+            font-weight: 500;
+        }
+        .info-value {
+            font-weight: bold;
+            color: #333;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-size: 13px;
+            color: #856404;
+        }
+        .footer {
+            background-color: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .footer-link {
+            color: #667eea;
+            text-decoration: none;
+        }
+        .button-container {
+            text-align: center;
+            margin: 25px 0;
+        }
+        .button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: opacity 0.3s;
+        }
+        .button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🛍️ TechShop</h1>
+            <p style="margin: 10px 0 0 0; font-size: 14px; opacity: 0.9;">Xác nhận đơn hàng của bạn</p>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <div class="greeting">
+                Xin chào <strong>{{CUSTOMER_NAME}}</strong>,
+            </div>
+
+            <div class="message">
+                Cảm ơn bạn đã đặt hàng tại TechShop! 🎉<br><br>
+                Đây là email xác nhận đơn hàng của bạn. Vui lòng lưu giữ <strong>mã xác thực</strong> dưới đây để sử dụng khi theo dõi hoặc liên hệ với chúng tôi.
+            </div>
+
+            <!-- Verification Code Section -->
+            <div class="verification-box">
+                <div class="verification-label">📋 Mã xác thực đơn hàng</div>
+                <div class="verification-code">{{VERIFICATION_CODE}}</div>
+            </div>
+
+            <!-- Order Information -->
+            <div class="order-info">
+                <div class="info-row">
+                    <span class="info-label">Mã đơn hàng:</span>
+                    <span class="info-value">#{{ORDER_ID}}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Tổng tiền:</span>
+                    <span class="info-value">{{TOTAL_AMOUNT}} VNĐ</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Phương thức thanh toán:</span>
+                    <span class="info-value">{{PAYMENT_METHOD}}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Trạng thái:</span>
+                    <span class="info-value">{{ORDER_STATUS}}</span>
+                </div>
+            </div>
+
+            <!-- Action Button -->
+            <div class="button-container">
+                <a href="{{APP_URL}}/order/history" class="button">Xem lịch sử đơn hàng</a>
+            </div>
+
+            <!-- Important Note -->
+            <div class="warning">
+                <strong>⚠️ Lưu ý quan trọng:</strong><br>
+                - Ghi nhớ và không chia sẻ mã xác thực với bất kỳ ai<br>
+                - Chúng tôi sẽ liên hệ với bạn sớm nhất về thời gian giao hàng<br>
+                - Nếu bạn không đặt hàng này, vui lòng liên hệ với chúng tôi ngay
+            </div>
+
+            <!-- Contact Info -->
+            <div style="background-color: #f0f4ff; padding: 15px; border-radius: 5px; margin: 20px 0; font-size: 13px;">
+                <strong>Cần hỗ trợ?</strong><br>
+                Nếu có câu hỏi, hãy truy cập
+                <a href="{{APP_URL}}" style="color: #667eea; text-decoration: none;">{{APP_URL}}</a>
+                hoặc gọi cho chúng tôi
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p style="margin: 0;">© 2026 TechShop - Cửa hàng công nghệ uy tín</p>
+            <p style="margin: 10px 0 0 0; font-size: 11px;">
+                Đây là email tự động. Vui lòng không trả lời email này.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
